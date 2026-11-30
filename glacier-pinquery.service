@@ -1,7 +1,8 @@
 [Unit]
 Description=Pin query app
-After=lipstick.target
-Requires=dbus.socket lipstick.service
+Requires=dbus.socket
+PartOf=graphical-session.target
+After=graphical-session.target
 
 [Service]
 Type=simple
@@ -10,5 +11,5 @@ Restart=always
 RestartSec=10
 
 [Install]
-WantedBy=user-session.target
+WantedBy=graphical-session.target
 
