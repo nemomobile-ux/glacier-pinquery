@@ -40,13 +40,13 @@ OfonoSimIf::OfonoSimIf(QObject* parent)
     QString defaultModemPath = m_omanager->defaultModem();
 
     if (defaultModemPath == "") {
-        qWarning() << "No modems detected";
-        exit(0);
+        qWarning() << "No modems detected, waiting for one";
     }
 
     m_simManager = new QOfonoSimManager(this);
     qDebug() << "Setting defaultModemPath" << defaultModemPath;
     m_simManager->setModemPath(defaultModemPath);
+    connect(m_omanager, &QOfonoManager::defaultModemChanged, m_simManager, &QOfonoSimManager::setModemPath);
 
     connect(m_simManager, SIGNAL(enterPinComplete(QOfonoSimManager::Error, QString)), this, SLOT(enterPinComplete(QOfonoSimManager::Error, QString)));
     connect(m_simManager, SIGNAL(resetPinComplete(QOfonoSimManager::Error, QString)), this, SLOT(resetPinComplete(QOfonoSimManager::Error, QString)));
